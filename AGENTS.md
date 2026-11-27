@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Store catalogs live in `src/lib/stores.ts` as static data; adding an industry = adding a `Store` entry. Why: switching stores must be instant with no backend.
+- Cart, selected store and currency are client state in `src/lib/shop-context.tsx`, persisted to localStorage, with one cart per store. Why: checkout is simulated; no accounts or orders are stored.
+- Prices are stored in USD and converted for display via `formatPrice`; shipping/tax/card/M-Pesa rules live in `src/lib/checkout.ts` with tests in `src/test/checkout.test.ts`.
+- Never use the word "demo" (or similar) anywhere in UI copy. Why: the storefront must feel live and production-ready.
+- Strictly light mode; header and footer share the `bg-chrome` token.
